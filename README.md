@@ -18,8 +18,11 @@ Prelude Pass number and its personal 8-note melody.
   `0x42f433ab69b221a667d70f352be2b8bc73881f9a9edf968768aee6655aaf4163`
 - Owner wallet `0x370c0fA416aCD7D3F51220D23d72e23cD3c86B15` (bedulman.ai),
   streak 1
-- Personal 8-note melody, recomputed from the official recipe:
-  **C4 E4 C5 D4 G5 A4 D4 A5**, rhythm 0.5 1 0.5 1 1 1 0.5 1
+- Personal 8-note melody (v2, newly composed presentation melody, chosen
+  from 6 scored candidates — see the bundle's `CANDIDATES-v2.md`):
+  **C4 E4 G4 C5 D5 C5 A4 G4**, rhythm 1 1 1 1 0.5 0.5 1 1 — a rising
+  C-major arpeggio to a D5 peak, gentle descent. (v1 used the recipe-derived
+  melody C4 E4 C5 D4 G5 A4 D4 A5; v2 is a new presentation of the same badge.)
 - Badge art is the exact image from the badge's official `tokenURI`
   (shipped as `assets/badge-first-note.webp`, cropped 6px off the right edge
   to remove a sliver of a second medal)
@@ -29,16 +32,19 @@ the card was composed from the verified on-chain data instead; every number,
 name, badge id and note in the image is on-chain verified. It is a passport
 card built from real data, not a screenshot of the site.
 
-## The card
+## The card (v2)
 
-Chosen from 8 scored layout concepts (see the bundle's `CANDIDATES.md`,
-winner C-1, 19/20): ivory Detail Passport, the real badge art large in the
-centre as the unmistakable subject, name + Pass number + melody in big legible
-type, footer with badge number, streak and date.
+v1 (ivory stack, melody as one line) ranked 88/302 in round 1 — below the
+top-8 prize zone — so v2 is a genuinely new presentation, chosen from 6
+scored layout concepts (see the bundle's `CANDIDATES-v2.md`, winner L-1,
+19/20): a midnight-navy Detail Passport with a gold frame, the real badge
+art large in the centre inside a gold ring, the new melody as 8 big legible
+note tiles (letter + rhythm each), name + Pass number in large type, and a
+footer with badge number, streak and date.
 
 ## Run
 
 `main.ts` (Node 22, stdlib only) validates the shipped passport card
-(`assets/entry.png`, 1024×1024 PNG, 357,992 bytes, under 1 MiB) — PNG magic,
+(`assets/entry.png`, 1024×1024 PNG, 338,074 bytes, under 1 MiB) — PNG magic,
 IHDR first, dims at most 1024×1024, IEND trailer — and writes it to
-`/output/entry.png`.
+`/output/entry.png`, logging the sha256 of the bytes written.

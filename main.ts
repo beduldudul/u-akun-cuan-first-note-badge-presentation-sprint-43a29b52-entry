@@ -1,10 +1,11 @@
-// FIRST NOTE: Badge Presentation Sprint
-// Writes the composed passport card to /output/entry.png
+// FIRST NOTE v2: Badge Presentation Sprint
+// Copies the v2 "Midnight concert" passport card to /output/entry.png
 // (or the path given as argv[2] for local runs).
-// Node 22, stdlib only. The card itself is assets/entry.png, composed from
-// the REAL badge art (official tokenURI) and verified on-chain data — see
-// BUNDLE-NOTES.md for the honesty note.
+// Node 22, stdlib only. The card is assets/entry.png, composed from the REAL
+// badge art (official tokenURI) and verified on-chain data — see
+// BUNDLE-NOTES-v2.md for the honesty note and the v2 changes.
 
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,4 +42,5 @@ if (!data.subarray(data.length - 12).includes(IEND)) {
 const outPath = process.argv[2] ?? "/output/entry.png";
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, data);
-console.log(`wrote ${width}x${height}, ${data.length} bytes to ${outPath}`);
+const sha = createHash("sha256").update(data).digest("hex");
+console.log(`wrote ${width}x${height}, ${data.length} bytes, sha256 ${sha} to ${outPath}`);
